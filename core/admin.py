@@ -1,0 +1,13 @@
+from django.contrib import admin
+from .models import Movie
+
+# Register your models here.
+
+
+@admin.register(Movie)
+class MovieAdmin(admin.ModelAdmin):
+    list_display = ["title", "director", "release_date", "rating"]
+    search_fields = ["title"]
+    list_filterb = ["title", "release_date", "director"]
+    
+    

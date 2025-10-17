@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Barcha kinolar</h1>
+    <a href="{% url 'create' %}">Yangi kino qoshish</a>
+    {% for kino in kinolar %}
+    
+
+    <a href="{% url 'kino' kino.id %}"><h2>Batafsil haqida: {{kino.title}}</h2></a>
+    <h2>Kino nomi: {{kino.title}}</h2>
+    <p>Direktori: {{kino.director}}</p>
+    <p>Janri: {{kino.genre}}</p>
+    <p>Sanada chiqqan: {{kino.release_date}}</p>
+    <a href="{% url 'delete' kino.id %}">  O'chir</a>
+    <a href="{% url 'update' kino.id %}">Update qilish</a>
+
+
+    {%empty%}
+
+    <h2>Hozircha kinolar yoq</h2>
+
+    {% endfor %}
+</body>
+</html>
